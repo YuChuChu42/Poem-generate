@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gradient-to-br from-ink-50 via-poetry-accent/10 to-ink-100;
+    @apply min-h-screen;
+    @apply font-chinese;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-chinese;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-poetry-primary hover:bg-poetry-secondary text-white font-semibold py-2 px-6 rounded-lg shadow-md transition-all duration-300 transform hover:scale-105;
+  }
+
+  .btn-secondary {
+    @apply bg-ink-200 hover:bg-ink-300 text-ink-800 font-semibold py-2 px-6 rounded-lg shadow-md transition-all duration-300;
+  }
+
+  .card {
+    @apply bg-white/80 backdrop-blur-sm rounded-xl shadow-lg p-6 transition-all duration-300 hover:shadow-xl;
+  }
+
+  .poem-text {
+    @apply text-xl leading-loose tracking-wide text-ink-800 font-chinese;
+  }
+
+  .ink-background {
+    @apply absolute inset-0 opacity-30 pointer-events-none;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .writing-vertical {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-ink-100;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-poetry-secondary rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-poetry-primary;
+}
+
+/* 墨迹动画效果 */
+.ink-drop {
+  animation: inkDrop 1.5s ease-out forwards;
+}
+
+@keyframes inkDrop {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1) rotate(360deg);
+    opacity: 0.3;
+  }
+}
+
+
